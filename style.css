@@ -410,3 +410,7 @@ footer .foot-acc.open a{display:block}
 .foot-tag{margin-top:14px}
 .sale-banner-single{max-width:1240px;margin:18px auto 6px;padding:0 16px}
 .sale-banner-single img{width:100%;border-radius:20px;box-shadow:0 14px 36px rgba(120,90,10,.22);display:block}
+/* Hero heading stylish 2026-12-18 */
+.hero-grid h1{font-size:clamp(44px,9vw,84px)!important;line-height:1.02!important;letter-spacing:-.01em;text-transform:uppercase}
+.hero-grid h1 em,.hero-grid h1 .gold{background:linear-gradient(120deg,#a97e12,#c9a227 35%,#e8cf8a 60%,#7fb069);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal;position:relative}
+.hero-grid .eyebrow{letter-spacing:.34em}
