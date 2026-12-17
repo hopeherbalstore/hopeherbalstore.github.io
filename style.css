@@ -414,3 +414,13 @@ footer .foot-acc.open a{display:block}
 .hero-grid h1{font-size:clamp(44px,9vw,84px)!important;line-height:1.02!important;letter-spacing:-.01em;text-transform:uppercase}
 .hero-grid h1 em,.hero-grid h1 .gold{background:linear-gradient(120deg,#a97e12,#c9a227 35%,#e8cf8a 60%,#7fb069);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal;position:relative}
 .hero-grid .eyebrow{letter-spacing:.34em}
+/* Footer premium finish 2026-12-18 */
+footer{position:relative;margin-top:70px}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#a97e12,#e8cf8a,#bfe8d2,#c7e6f5,#c9a227)}
+footer .foot-grid{padding-top:56px;padding-bottom:36px}
+footer .foot-grid>div{background:rgba(255,255,255,.035);border:1px solid rgba(232,207,138,.14);border-radius:18px;padding:24px 22px}
+footer .foot-grid>div:first-child{background:linear-gradient(160deg,rgba(201,162,39,.14),rgba(255,255,255,.03))}
+footer h4{margin-top:0}
+footer .disclaimer,footer .copy{max-width:1240px;margin-left:auto;margin-right:auto;padding-left:22px;padding-right:22px}
+footer .copy{border-top:1px solid rgba(232,207,138,.18);margin-top:10px;padding-top:20px;padding-bottom:24px}
+@media(max-width:860px){footer .foot-grid{gap:16px}footer .foot-grid>div{padding:20px 18px}}
