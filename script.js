@@ -321,3 +321,4 @@ if(checkoutForm){
 cartRenderAll();
 window.HopeCart={add:cartAdd,get:cartLoad,setQty:cartSetQty,subtotal:cartSubtotal,count:cartCount,validPhone:validPhone,buildOrderMessage:buildOrderMessage};
 })();
+document.querySelectorAll('footer .foot-acc h4').forEach(function(h){h.addEventListener('click',function(){if(window.innerWidth<=860){h.parentElement.classList.toggle('open');}});});
