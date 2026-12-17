@@ -302,3 +302,7 @@ p{line-height:1.75}
 .btn,button{letter-spacing:.06em;text-transform:uppercase;font-weight:800}
 footer h4{letter-spacing:.22em}
 .giant{display:none!important}
+
+/* Audit fixes 2026-12-18 */
+html,body{overflow-x:hidden}
+img{max-width:100%}
