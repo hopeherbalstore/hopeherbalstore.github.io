@@ -29,14 +29,15 @@
 <header class="site-header">
 <a class="brand" href="/index.html"><img src="/images/logo-mark.png" alt="Hope Herbal Store logo"><span>HOPE<em>HERBAL STORE</em></span></a>
 <nav class="main-nav">
-<a href="/index.html">Home</a><a href="/shop.html">Shop</a><a href="/about.html">About Us</a><a href="/contact.html">Contact</a>
+<a href="/index.html">Home</a><a href="/shop.html">Shop</a><a href="/about.html">About Us</a><a href="/blog.html">Blog</a><a href="/contact.html">Contact</a>
 </nav>
+<a class="cart-link" href="/cart.html" aria-label="View cart">🛒<span class="cart-count" hidden>0</span></a>
 <a class="btn btn-gold header-cta" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%20from%20Hope%20Herbal%20Store." target="_blank" rel="noopener">Order on WhatsApp</a>
 <button class="burger" aria-label="Open menu" onclick="document.body.classList.toggle('menu-open')">☰</button>
 </header>
 <div class="mobile-menu">
 <button class="menu-close" aria-label="Close menu" onclick="document.body.classList.remove('menu-open')">✕</button>
-<a href="/index.html">Home</a><a href="/shop.html">Shop</a><a href="/about.html">About Us</a><a href="/contact.html">Contact</a>
+<a href="/index.html">Home</a><a href="/shop.html">Shop</a><a href="/about.html">About Us</a><a href="/blog.html">Blog</a><a href="/contact.html">Contact</a><a href="/cart.html">Cart 🛒</a>
 <a class="btn btn-gold" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%20from%20Hope%20Herbal%20Store." target="_blank" rel="noopener">Order on WhatsApp</a>
 </div>
 
@@ -49,6 +50,18 @@
 <button class="filter-btn" data-filter="Hair Care">Hair Care</button><button class="filter-btn" data-filter="Digestion">Digestion</button><button class="filter-btn" data-filter="Urinary Health">Urinary Health</button><button class="filter-btn" data-filter="Men&#x27;s Health">Men&#x27;s Health</button>
 </div>
 </div></section>
+<section class="wrap shop-slider-wrap">
+<div class="slider slider-shop" data-slider data-interval="5000" role="region" aria-roledescription="carousel" aria-label="Current offers and deals">
+<div class="slider-viewport"><div class="slider-track">
+<a class="slide " href="/products/shampoo-deal.html" aria-label="Shampoo Deal — Buy 6, Get 1 Free"><img src="/images/poster-shampoo-deal.jpg" alt="Shampoo Deal — Buy 6 Get 1 Free" fetchpriority="high"><span class="slide-caption">Shampoo Deal — Buy 6, Get 1 Free</span></a>
+<a class="slide " href="/products/hair-oil-deal.html" aria-label="Hair Oil Deal — Buy 3, Shampoo Free"><img src="/images/poster-oil-deal.jpg" alt="Hair Oil Deal — Buy 3 Get 1 Shampoo Free" loading="lazy"><span class="slide-caption">Hair Oil Deal — Buy 3, Shampoo Free</span></a>
+<a class="slide " href="/about.html" aria-label="Trusted Herbal Care — Syed Waseem Abbas, Vehari"><img src="/images/trust-banner.jpg" alt="Hope Herbal Store — Herbal Physician Syed Waseem Abbas, Vehari" loading="lazy"><span class="slide-caption">Trusted Herbal Care — Syed Waseem Abbas, Vehari</span></a>
+</div></div>
+<button type="button" class="slider-btn slider-prev" data-slider-prev aria-label="Previous slide">&#8249;</button>
+<button type="button" class="slider-btn slider-next" data-slider-next aria-label="Next slide">&#8250;</button>
+<div class="slider-dots" data-slider-dots></div>
+</div>
+</section>
 <section class="wrap"><div class="grid shop-grid"><article class="card" data-cat="Hair Care">
 <a class="card-img" href="/products/nine-plus-complete-hair-care-kit.html"><span class="badge">-36%</span><img src="/images/hair-kit.jpg" alt="Nine Plus Complete Hair Care Kit" loading="lazy"></a>
 <div class="card-body">
@@ -58,7 +71,10 @@
 <p class="price"><s>Rs.7,800</s> <strong>Rs.5,000</strong></p>
 <div class="card-btns">
 <a class="btn btn-outline" href="/products/nine-plus-complete-hair-care-kit.html">View Details</a>
-<a class="btn btn-black" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Nine%20Plus%20Complete%20Hair%20Care%20Kit%20%E2%80%94%20Rs.5%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Order</a>
+
+<button type="button" class="btn btn-black" data-add-cart data-slug="nine-plus-complete-hair-care-kit" data-name="Nine Plus Complete Hair Care Kit" data-price="5000" data-image="/images/hair-kit.jpg">Add to Cart</button>
+<button type="button" class="btn btn-gold" data-buy-now data-slug="nine-plus-complete-hair-care-kit" data-name="Nine Plus Complete Hair Care Kit" data-price="5000" data-image="/images/hair-kit.jpg">Buy Now</button>
+<a class="wa-quick" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Nine%20Plus%20Complete%20Hair%20Care%20Kit%20%E2%80%94%20Rs.5%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Quick order on WhatsApp</a>
 </div></div></article><article class="card" data-cat="Hair Care">
 <a class="card-img" href="/products/nine-plus-hair-oil.html"><span class="badge">-21%</span><img src="/images/hair-oil.jpg" alt="Nine Plus Hair Oil — 200ml" loading="lazy"></a>
 <div class="card-body">
@@ -68,7 +84,10 @@
 <p class="price"><s>Rs.3,150</s> <strong>Rs.2,500</strong></p>
 <div class="card-btns">
 <a class="btn btn-outline" href="/products/nine-plus-hair-oil.html">View Details</a>
-<a class="btn btn-black" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Nine%20Plus%20Hair%20Oil%20%E2%80%94%20200ml%20%E2%80%94%20Rs.2%2C500.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Order</a>
+
+<button type="button" class="btn btn-black" data-add-cart data-slug="nine-plus-hair-oil" data-name="Nine Plus Hair Oil — 200ml" data-price="2500" data-image="/images/hair-oil.jpg">Add to Cart</button>
+<button type="button" class="btn btn-gold" data-buy-now data-slug="nine-plus-hair-oil" data-name="Nine Plus Hair Oil — 200ml" data-price="2500" data-image="/images/hair-oil.jpg">Buy Now</button>
+<a class="wa-quick" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Nine%20Plus%20Hair%20Oil%20%E2%80%94%20200ml%20%E2%80%94%20Rs.2%2C500.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Quick order on WhatsApp</a>
 </div></div></article><article class="card" data-cat="Hair Care">
 <a class="card-img" href="/products/nine-plus-hair-shampoo.html"><span class="badge">-19%</span><img src="/images/shampoo.jpg" alt="Nine Plus Hair Shampoo — 200ml" loading="lazy"></a>
 <div class="card-body">
@@ -78,7 +97,10 @@
 <p class="price"><s>Rs.1,550</s> <strong>Rs.1,250</strong></p>
 <div class="card-btns">
 <a class="btn btn-outline" href="/products/nine-plus-hair-shampoo.html">View Details</a>
-<a class="btn btn-black" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Nine%20Plus%20Hair%20Shampoo%20%E2%80%94%20200ml%20%E2%80%94%20Rs.1%2C250.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Order</a>
+
+<button type="button" class="btn btn-black" data-add-cart data-slug="nine-plus-hair-shampoo" data-name="Nine Plus Hair Shampoo — 200ml" data-price="1250" data-image="/images/shampoo.jpg">Add to Cart</button>
+<button type="button" class="btn btn-gold" data-buy-now data-slug="nine-plus-hair-shampoo" data-name="Nine Plus Hair Shampoo — 200ml" data-price="1250" data-image="/images/shampoo.jpg">Buy Now</button>
+<a class="wa-quick" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Nine%20Plus%20Hair%20Shampoo%20%E2%80%94%20200ml%20%E2%80%94%20Rs.1%2C250.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Quick order on WhatsApp</a>
 </div></div></article><article class="card" data-cat="Hair Care">
 <a class="card-img" href="/products/nine-plus-hair-conditioner-milk.html"><span class="badge">-19%</span><img src="/images/conditioner.jpg" alt="Nine Plus Hair Conditioner Milk — 100ml" loading="lazy"></a>
 <div class="card-body">
@@ -88,7 +110,10 @@
 <p class="price"><s>Rs.1,550</s> <strong>Rs.1,250</strong></p>
 <div class="card-btns">
 <a class="btn btn-outline" href="/products/nine-plus-hair-conditioner-milk.html">View Details</a>
-<a class="btn btn-black" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Nine%20Plus%20Hair%20Conditioner%20Milk%20%E2%80%94%20100ml%20%E2%80%94%20Rs.1%2C250.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Order</a>
+
+<button type="button" class="btn btn-black" data-add-cart data-slug="nine-plus-hair-conditioner-milk" data-name="Nine Plus Hair Conditioner Milk — 100ml" data-price="1250" data-image="/images/conditioner.jpg">Add to Cart</button>
+<button type="button" class="btn btn-gold" data-buy-now data-slug="nine-plus-hair-conditioner-milk" data-name="Nine Plus Hair Conditioner Milk — 100ml" data-price="1250" data-image="/images/conditioner.jpg">Buy Now</button>
+<a class="wa-quick" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Nine%20Plus%20Hair%20Conditioner%20Milk%20%E2%80%94%20100ml%20%E2%80%94%20Rs.1%2C250.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Quick order on WhatsApp</a>
 </div></div></article><article class="card" data-cat="Hair Care">
 <a class="card-img" href="/products/nine-plus-multivitamin.html"><span class="badge">-19%</span><img src="/images/multivitamin.jpg" alt="Nine Plus Multivitamin — 100gm Powder" loading="lazy"></a>
 <div class="card-body">
@@ -98,7 +123,10 @@
 <p class="price"><s>Rs.1,550</s> <strong>Rs.1,250</strong></p>
 <div class="card-btns">
 <a class="btn btn-outline" href="/products/nine-plus-multivitamin.html">View Details</a>
-<a class="btn btn-black" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Nine%20Plus%20Multivitamin%20%E2%80%94%20100gm%20Powder%20%E2%80%94%20Rs.1%2C250.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Order</a>
+
+<button type="button" class="btn btn-black" data-add-cart data-slug="nine-plus-multivitamin" data-name="Nine Plus Multivitamin — 100gm Powder" data-price="1250" data-image="/images/multivitamin.jpg">Add to Cart</button>
+<button type="button" class="btn btn-gold" data-buy-now data-slug="nine-plus-multivitamin" data-name="Nine Plus Multivitamin — 100gm Powder" data-price="1250" data-image="/images/multivitamin.jpg">Buy Now</button>
+<a class="wa-quick" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Nine%20Plus%20Multivitamin%20%E2%80%94%20100gm%20Powder%20%E2%80%94%20Rs.1%2C250.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Quick order on WhatsApp</a>
 </div></div></article><article class="card" data-cat="Hair Care">
 <a class="card-img" href="/products/complete-hair-kit-special-deal.html"><span class="badge">-57%</span><img src="/images/post-hair-kit.jpg" alt="Complete Hair Kit Special Deal — Buy 2 Get 1 Free" loading="lazy"></a>
 <div class="card-body">
@@ -108,7 +136,10 @@
 <p class="price"><s>Rs.23,400</s> <strong>Rs.10,000</strong></p>
 <div class="card-btns">
 <a class="btn btn-outline" href="/products/complete-hair-kit-special-deal.html">View Details</a>
-<a class="btn btn-black" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Complete%20Hair%20Kit%20Special%20Deal%20%E2%80%94%20Buy%202%20Get%201%20Free%20%E2%80%94%20Rs.10%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Order</a>
+
+<button type="button" class="btn btn-black" data-add-cart data-slug="complete-hair-kit-special-deal" data-name="Complete Hair Kit Special Deal — Buy 2 Get 1 Free" data-price="10000" data-image="/images/post-hair-kit.jpg">Add to Cart</button>
+<button type="button" class="btn btn-gold" data-buy-now data-slug="complete-hair-kit-special-deal" data-name="Complete Hair Kit Special Deal — Buy 2 Get 1 Free" data-price="10000" data-image="/images/post-hair-kit.jpg">Buy Now</button>
+<a class="wa-quick" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Complete%20Hair%20Kit%20Special%20Deal%20%E2%80%94%20Buy%202%20Get%201%20Free%20%E2%80%94%20Rs.10%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Quick order on WhatsApp</a>
 </div></div></article><article class="card" data-cat="Hair Care">
 <a class="card-img" href="/products/complete-hair-kit-jumbo-deal.html"><span class="badge">-36%</span><img src="/images/hair-kit.jpg" alt="Complete Hair Kit Jumbo Deal" loading="lazy"></a>
 <div class="card-body">
@@ -118,7 +149,10 @@
 <p class="price"><s>Rs.46,800</s> <strong>Rs.30,000</strong></p>
 <div class="card-btns">
 <a class="btn btn-outline" href="/products/complete-hair-kit-jumbo-deal.html">View Details</a>
-<a class="btn btn-black" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Complete%20Hair%20Kit%20Jumbo%20Deal%20%E2%80%94%20Rs.30%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Order</a>
+
+<button type="button" class="btn btn-black" data-add-cart data-slug="complete-hair-kit-jumbo-deal" data-name="Complete Hair Kit Jumbo Deal" data-price="30000" data-image="/images/hair-kit.jpg">Add to Cart</button>
+<button type="button" class="btn btn-gold" data-buy-now data-slug="complete-hair-kit-jumbo-deal" data-name="Complete Hair Kit Jumbo Deal" data-price="30000" data-image="/images/hair-kit.jpg">Buy Now</button>
+<a class="wa-quick" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Complete%20Hair%20Kit%20Jumbo%20Deal%20%E2%80%94%20Rs.30%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Quick order on WhatsApp</a>
 </div></div></article><article class="card" data-cat="Hair Care">
 <a class="card-img" href="/products/hair-oil-deal.html"><span class="badge">-19%</span><img src="/images/poster-oil-deal.jpg" alt="Hair Oil Deal — Buy 3 Get 1 Shampoo Free" loading="lazy"></a>
 <div class="card-body">
@@ -128,7 +162,10 @@
 <p class="price"><s>Rs.9,450</s> <strong>Rs.7,650</strong></p>
 <div class="card-btns">
 <a class="btn btn-outline" href="/products/hair-oil-deal.html">View Details</a>
-<a class="btn btn-black" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Hair%20Oil%20Deal%20%E2%80%94%20Buy%203%20Get%201%20Shampoo%20Free%20%E2%80%94%20Rs.7%2C650.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Order</a>
+
+<button type="button" class="btn btn-black" data-add-cart data-slug="hair-oil-deal" data-name="Hair Oil Deal — Buy 3 Get 1 Shampoo Free" data-price="7650" data-image="/images/poster-oil-deal.jpg">Add to Cart</button>
+<button type="button" class="btn btn-gold" data-buy-now data-slug="hair-oil-deal" data-name="Hair Oil Deal — Buy 3 Get 1 Shampoo Free" data-price="7650" data-image="/images/poster-oil-deal.jpg">Buy Now</button>
+<a class="wa-quick" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Hair%20Oil%20Deal%20%E2%80%94%20Buy%203%20Get%201%20Shampoo%20Free%20%E2%80%94%20Rs.7%2C650.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Quick order on WhatsApp</a>
 </div></div></article><article class="card" data-cat="Hair Care">
 <a class="card-img" href="/products/shampoo-deal.html"><span class="badge">-20%</span><img src="/images/poster-shampoo-deal.jpg" alt="Shampoo Deal — Buy 6 Get 1 Free" loading="lazy"></a>
 <div class="card-body">
@@ -138,7 +175,10 @@
 <p class="price"><s>Rs.7,500</s> <strong>Rs.6,000</strong></p>
 <div class="card-btns">
 <a class="btn btn-outline" href="/products/shampoo-deal.html">View Details</a>
-<a class="btn btn-black" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Shampoo%20Deal%20%E2%80%94%20Buy%206%20Get%201%20Free%20%E2%80%94%20Rs.6%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Order</a>
+
+<button type="button" class="btn btn-black" data-add-cart data-slug="shampoo-deal" data-name="Shampoo Deal — Buy 6 Get 1 Free" data-price="6000" data-image="/images/poster-shampoo-deal.jpg">Add to Cart</button>
+<button type="button" class="btn btn-gold" data-buy-now data-slug="shampoo-deal" data-name="Shampoo Deal — Buy 6 Get 1 Free" data-price="6000" data-image="/images/poster-shampoo-deal.jpg">Buy Now</button>
+<a class="wa-quick" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Shampoo%20Deal%20%E2%80%94%20Buy%206%20Get%201%20Free%20%E2%80%94%20Rs.6%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Quick order on WhatsApp</a>
 </div></div></article><article class="card" data-cat="Digestion">
 <a class="card-img" href="/products/clean-stomach-natural-tablets.html"><span class="badge">-40%</span><img src="/images/clean-stomach.jpg" alt="Clean Stomach Natural Tablets" loading="lazy"></a>
 <div class="card-body">
@@ -148,7 +188,10 @@
 <p class="price"><s>Rs.2,500</s> <strong>Rs.1,500</strong></p>
 <div class="card-btns">
 <a class="btn btn-outline" href="/products/clean-stomach-natural-tablets.html">View Details</a>
-<a class="btn btn-black" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Clean%20Stomach%20Natural%20Tablets%20%E2%80%94%20Rs.1%2C500.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Order</a>
+
+<button type="button" class="btn btn-black" data-add-cart data-slug="clean-stomach-natural-tablets" data-name="Clean Stomach Natural Tablets" data-price="1500" data-image="/images/clean-stomach.jpg">Add to Cart</button>
+<button type="button" class="btn btn-gold" data-buy-now data-slug="clean-stomach-natural-tablets" data-name="Clean Stomach Natural Tablets" data-price="1500" data-image="/images/clean-stomach.jpg">Buy Now</button>
+<a class="wa-quick" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Clean%20Stomach%20Natural%20Tablets%20%E2%80%94%20Rs.1%2C500.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Quick order on WhatsApp</a>
 </div></div></article><article class="card" data-cat="Digestion">
 <a class="card-img" href="/products/hazmax-premium-digestive-powder.html"><span class="badge">-14%</span><img src="/images/hazmax.jpg" alt="Hazmax Premium Digestive Powder — 500g" loading="lazy"></a>
 <div class="card-body">
@@ -158,7 +201,10 @@
 <p class="price"><s>Rs.3,500</s> <strong>Rs.3,000</strong></p>
 <div class="card-btns">
 <a class="btn btn-outline" href="/products/hazmax-premium-digestive-powder.html">View Details</a>
-<a class="btn btn-black" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Hazmax%20Premium%20Digestive%20Powder%20%E2%80%94%20500g%20%E2%80%94%20Rs.3%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Order</a>
+
+<button type="button" class="btn btn-black" data-add-cart data-slug="hazmax-premium-digestive-powder" data-name="Hazmax Premium Digestive Powder — 500g" data-price="3000" data-image="/images/hazmax.jpg">Add to Cart</button>
+<button type="button" class="btn btn-gold" data-buy-now data-slug="hazmax-premium-digestive-powder" data-name="Hazmax Premium Digestive Powder — 500g" data-price="3000" data-image="/images/hazmax.jpg">Buy Now</button>
+<a class="wa-quick" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Hazmax%20Premium%20Digestive%20Powder%20%E2%80%94%20500g%20%E2%80%94%20Rs.3%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Quick order on WhatsApp</a>
 </div></div></article><article class="card" data-cat="Urinary Health">
 <a class="card-img" href="/products/bio-flush-herbal-capsules.html"><span class="badge">-17%</span><img src="/images/bio-flush.jpg" alt="Bio Flush Herbal Capsules — 50 Capsules, 1000mg" loading="lazy"></a>
 <div class="card-body">
@@ -168,7 +214,10 @@
 <p class="price"><s>Rs.6,000</s> <strong>Rs.5,000</strong></p>
 <div class="card-btns">
 <a class="btn btn-outline" href="/products/bio-flush-herbal-capsules.html">View Details</a>
-<a class="btn btn-black" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Bio%20Flush%20Herbal%20Capsules%20%E2%80%94%2050%20Capsules%2C%201000mg%20%E2%80%94%20Rs.5%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Order</a>
+
+<button type="button" class="btn btn-black" data-add-cart data-slug="bio-flush-herbal-capsules" data-name="Bio Flush Herbal Capsules — 50 Capsules, 1000mg" data-price="5000" data-image="/images/bio-flush.jpg">Add to Cart</button>
+<button type="button" class="btn btn-gold" data-buy-now data-slug="bio-flush-herbal-capsules" data-name="Bio Flush Herbal Capsules — 50 Capsules, 1000mg" data-price="5000" data-image="/images/bio-flush.jpg">Buy Now</button>
+<a class="wa-quick" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Bio%20Flush%20Herbal%20Capsules%20%E2%80%94%2050%20Capsules%2C%201000mg%20%E2%80%94%20Rs.5%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Quick order on WhatsApp</a>
 </div></div></article><article class="card" data-cat="Men&#x27;s Health">
 <a class="card-img" href="/products/the-golden-power.html"><span class="badge">-33%</span><img src="/images/golden-power.jpg" alt="The Golden Power" loading="lazy"></a>
 <div class="card-body">
@@ -178,7 +227,10 @@
 <p class="price"><s>Rs.15,000</s> <strong>Rs.10,000</strong></p>
 <div class="card-btns">
 <a class="btn btn-outline" href="/products/the-golden-power.html">View Details</a>
-<a class="btn btn-black" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20The%20Golden%20Power%20%E2%80%94%20Rs.10%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Order</a>
+
+<button type="button" class="btn btn-black" data-add-cart data-slug="the-golden-power" data-name="The Golden Power" data-price="10000" data-image="/images/golden-power.jpg">Add to Cart</button>
+<button type="button" class="btn btn-gold" data-buy-now data-slug="the-golden-power" data-name="The Golden Power" data-price="10000" data-image="/images/golden-power.jpg">Buy Now</button>
+<a class="wa-quick" href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20The%20Golden%20Power%20%E2%80%94%20Rs.10%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges." target="_blank" rel="noopener">Quick order on WhatsApp</a>
 </div></div></article></div>
 <p class="center note">Prices are confirmed with you on WhatsApp before dispatch, together with delivery charges and payment method. Nothing is charged on this website.</p>
 </section>
@@ -209,7 +261,10 @@
 </div>
 <div><h4>Support</h4>
 <a href="/about.html">About Us</a>
+<a href="/blog.html">Blog</a>
 <a href="/contact.html">Contact &amp; Order Form</a>
+<a href="/cart.html">Your Cart</a>
+<a href="/checkout.html">Checkout</a>
 <a href="/contact.html#faq">Frequently Asked Questions</a>
 <a href="https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20need%20a%20free%20herbal%20consultation." target="_blank" rel="noopener">WhatsApp Consultation</a>
 </div>
