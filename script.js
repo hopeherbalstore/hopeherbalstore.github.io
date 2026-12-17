@@ -204,7 +204,7 @@ function cartRenderAll(){
   var di=document.getElementById("drawerItems");
   if(di){
     di.innerHTML=c.length?c.map(function(i){return itemHTML(i,true);}).join("")
-      :'<p class="note" style="text-align:center">Your cart is empty.<br><a class="wa-quick" href="/shop.html">Shop products →</a></p>';
+      :'<p class="note" style="text-align:center">Your cart is empty.<br><a class="wa-quick" href="/shop">Shop products →</a></p>';
     var ds=document.getElementById("drawerSubtotal");if(ds)ds.textContent=money(sub);
     var dc=document.getElementById("drawerCheckout");if(dc)dc.style.display=c.length?"":"none";
   }
@@ -231,8 +231,8 @@ drawer.innerHTML='<div class="drawer-head"><h3>🛒 Your Cart</h3><button type="
   '<div class="drawer-items" id="drawerItems"></div>'+
   '<div class="drawer-foot"><div class="sum-row"><span>Subtotal</span><strong id="drawerSubtotal">Rs.0</strong></div>'+
   '<p class="note" style="margin:0">Delivery charges confirmed on WhatsApp.</p>'+
-  '<a class="btn btn-gold btn-lg" id="drawerCheckout" href="/checkout.html">Checkout</a>'+
-  '<a class="btn btn-outline" href="/cart.html">View Cart</a>'+
+  '<a class="btn btn-gold btn-lg" id="drawerCheckout" href="/checkout">Checkout</a>'+
+  '<a class="btn btn-outline" href="/cart">View Cart</a>'+
   '<button type="button" class="btn btn-outline" id="drawerContinue">Continue Shopping</button></div>';
 var toast=document.createElement("div");toast.className="toast";
 document.body.appendChild(overlay);document.body.appendChild(drawer);document.body.appendChild(toast);
@@ -249,7 +249,7 @@ document.addEventListener("click",function(e){
   var add=e.target.closest("[data-add-cart]"),buy=e.target.closest("[data-buy-now]");
   var inc=e.target.closest("[data-cart-inc]"),dec=e.target.closest("[data-cart-dec]"),rem=e.target.closest("[data-cart-remove]");
   if(add){var it=itemFromBtn(add);cartAdd(it,1);showToast("Added to cart: <b>"+esc(it.name)+"</b>");openDrawer();}
-  else if(buy){cartAdd(itemFromBtn(buy),1);location.href="/checkout.html";}
+  else if(buy){cartAdd(itemFromBtn(buy),1);location.href="/checkout";}
   else if(inc||dec||rem){
     var slug=(inc||dec||rem).dataset.cartInc||(inc||dec||rem).dataset.cartDec||(inc||dec||rem).dataset.cartRemove;
     var cur=cartLoad().filter(function(i){return i.slug===slug;})[0];
@@ -262,7 +262,7 @@ if(window.PRODUCT){
   var pitem=function(){return{slug:window.PRODUCT.slug,name:window.PRODUCT.name,price:window.PRODUCT.price,image:window.PRODUCT.image};};
   var ab=document.getElementById("addCartBtn"),bb=document.getElementById("buyNowBtn");
   if(ab)ab.addEventListener("click",function(){cartAdd(pitem(),pqty());showToast("Added to cart: <b>"+esc(window.PRODUCT.name)+"</b>");openDrawer();});
-  if(bb)bb.addEventListener("click",function(){cartAdd(pitem(),pqty());location.href="/checkout.html";});
+  if(bb)bb.addEventListener("click",function(){cartAdd(pitem(),pqty());location.href="/checkout";});
 }
 // checkout
 function validPhone(v){return /^(\+92|0)3\d{9}$/.test(String(v||"").replace(/[\s-]/g,""));}
