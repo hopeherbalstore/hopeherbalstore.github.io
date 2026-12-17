@@ -381,3 +381,15 @@ footer a:hover{color:var(--gold2)}
 .badge{font-size:11px;padding:4px 9px;top:9px;left:9px}
 }
 @media(max-width:380px){.card p{display:none}.card h3{font-size:14.5px}}
+/* Footer lighter + icons + pati fix 2026-12-18 */
+footer{background:linear-gradient(160deg,#2b2b26,#1c1f1a 55%,#232a24)!important}
+footer p,footer a{color:#f2ecdc}
+.social-icons a{width:46px;height:46px;border:none!important;color:#fff!important;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.social-icons a:nth-child(1),.social-icons a:nth-child(2){background:#1877f2!important}
+.social-icons a:nth-child(3){background:#111!important;border:2px solid #25f4ee!important}
+.social-icons a:nth-child(4){background:#ff0000!important}
+.social-icons a:nth-child(5),.social-icons a:nth-child(6){background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf)!important}
+.social-icons a:nth-child(7){background:#25d366!important}
+.social-icons a:hover{transform:translateY(-3px) scale(1.06)}
+.announce{background:linear-gradient(90deg,#6e5206,#a97e12,#c9a227,#7a5c08)!important;color:#fff!important}
+.announce-track{animation-duration:45s!important}
