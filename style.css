@@ -289,3 +289,16 @@ footer h4{text-transform:uppercase;letter-spacing:.12em;margin-bottom:16px;color
 .rel-card h3{margin:14px 0 6px;font-size:17px}
 @media(max-width:1020px){.blog-grid,.rel-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.blog-grid,.rel-grid{grid-template-columns:1fr}}
+
+/* Typography upgrade 2026-12-18 */
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em}
+h1,h2,h3{letter-spacing:-.015em}
+.eyebrow{letter-spacing:.32em;font-weight:800}
+section h2{position:relative;padding-bottom:14px}
+section h2::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:72px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--gold),#e8cf8a,var(--gold))}
+.about h2::after,.hero h1::after{left:0;transform:none}
+p{line-height:1.75}
+.card h3,.product-card h3{font-weight:800;letter-spacing:.01em}
+.btn,button{letter-spacing:.06em;text-transform:uppercase;font-weight:800}
+footer h4{letter-spacing:.22em}
+.giant{display:none!important}

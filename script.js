@@ -14,7 +14,7 @@ document.querySelectorAll("[data-slider]").forEach(function(slider){
   var dotsWrap=slider.querySelector("[data-slider-dots]");
   var prev=slider.querySelector("[data-slider-prev]");
   var next=slider.querySelector("[data-slider-next]");
-  var interval=parseInt(slider.dataset.interval,10)||4500;
+  var interval=parseInt(slider.dataset.interval,10)||1000;
   var index=0,timer=null,paused=false,resumeTimer=null;
   function perView(){
     var v=parseFloat(getComputedStyle(slider).getPropertyValue("--spv"))||1;
