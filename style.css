@@ -403,3 +403,10 @@ footer .foot-acc.open h4::before{content:"−"}
 footer .foot-acc a{display:none}
 footer .foot-acc.open a{display:block}
 }
+/* Footer intro aesthetic + logo clarity 2026-12-18 */
+.foot-logo{width:150px!important;filter:drop-shadow(0 4px 14px rgba(232,207,138,.35)) brightness(1.08)}
+.foot-intro{font-size:16.5px!important;line-height:1.95!important;letter-spacing:.015em;color:#f5efdd!important;max-width:38ch}
+.foot-intro strong{color:var(--gold2)}
+.foot-tag{margin-top:14px}
+.sale-banner-single{max-width:1240px;margin:18px auto 6px;padding:0 16px}
+.sale-banner-single img{width:100%;border-radius:20px;box-shadow:0 14px 36px rgba(120,90,10,.22);display:block}
