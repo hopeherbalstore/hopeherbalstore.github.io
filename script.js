@@ -1,72 +1,34 @@
-(function () {
-  var WA = "923337075999";
-  var products = window.PRODUCTS || [];
-  function money(n) { return "Rs." + n.toLocaleString("en-PK"); }
-
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  // Category filter
-  var filters = document.querySelectorAll(".filter");
-  var cards = document.querySelectorAll("#productGrid .card");
-  filters.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      filters.forEach(function (b) { b.classList.remove("active"); });
-      btn.classList.add("active");
-      var f = btn.getAttribute("data-filter");
-      cards.forEach(function (card) {
-        card.style.display = (f === "all" || card.getAttribute("data-cat") === f) ? "" : "none";
-      });
-    });
-  });
-
-  // Product detail dialog
-  var dialog = document.getElementById("detailDialog");
-  var content = document.getElementById("dialogContent");
-  document.querySelectorAll("[data-detail]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var p = products[Number(btn.getAttribute("data-detail"))];
-      if (!p) return;
-      var html = "";
-      if (p.img) html += '<img src="/images/' + p.img + '" alt="">';
-      html += '<div class="modal-body"><span class="cat">' + p.cat + "</span><h3>" + p.name + "</h3>";
-      html += "<p>" + p.desc + "</p>";
-      p.details.forEach(function (d) {
-        html += "<h4>" + d[0] + "</h4><p>" + d[1] + "</p>";
-      });
-      html += '<div class="price" style="margin:1rem 0"><b>' + money(p.price) + "</b><s>" + money(p.compare) + "</s></div>";
-      html += '<a class="btn btn-wa" style="width:100%" href="' + p.order + '" target="_blank" rel="noopener">Order on WhatsApp — ' + money(p.price) + "</a>";
-      html += '<p style="font-size:.85rem;margin-top:.9rem">Herbal product — not intended to diagnose, treat, cure or prevent any disease. Results vary.</p></div>';
-      content.innerHTML = html;
-      if (dialog.showModal) dialog.showModal();
-    });
-  });
-  document.getElementById("dialogClose").addEventListener("click", function () { dialog.close(); });
-  dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
-
-  // Order form -> WhatsApp
-  var sel = document.getElementById("fProduct");
-  var qty = document.getElementById("fQty");
-  var total = document.getElementById("orderTotal");
-  function updateTotal() {
-    var p = products[Number(sel.value)];
-    var q = Math.max(1, Number(qty.value) || 1);
-    if (p) total.innerHTML = "<b>" + p.name + "</b> × " + q + " = <b>" + money(p.price * q) + "</b><br><small>Delivery charges confirmed on WhatsApp.</small>";
-  }
-  sel.addEventListener("change", updateTotal);
-  qty.addEventListener("input", updateTotal);
-  updateTotal();
-
-  document.getElementById("orderForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var p = products[Number(sel.value)];
-    var q = Math.max(1, Number(qty.value) || 1);
-    var name = document.getElementById("fName").value.trim();
-    var city = document.getElementById("fCity").value.trim();
-    var address = document.getElementById("fAddress").value.trim();
-    var msg = "Assalam-o-Alaikum! I want to order from Hope Herbal Store.\n\n" +
-      "Name: " + name + "\nCity: " + city + "\nAddress: " + address + "\n\n" +
-      "Product: " + p.name + "\nQuantity: " + q + "\nPrice: " + money(p.price) + " x " + q + " = " + money(p.price * q) +
-      "\n\nPlease confirm availability, delivery charges and total.";
-    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank");
-  });
-})();
+const PRODUCTS={"hair-kit": {"name": "Nine Plus Complete Hair Care Kit", "cat": "Hair Care", "price": 5000, "compare": 7800, "img": "/images/hair-kit.jpg", "desc": "A complete 4-step herbal hair care routine by Herbal Physician Syed Waseem Abbas \u2014 oil to nourish the scalp, shampoo to cleanse gently, conditioner milk for softness, and a herbal multivitamin powder to support hair from within. One kit covers the full routine, inside and out. What's inside: 9 Plus Hair Oil 200ml, 9 Plus Hair Shampoo 200ml, 9 Plus Hair Conditioner Milk 100ml, 9 Plus Multivitamin 100gm.", "benefits": ["Supports stronger roots and healthy-looking growth", "Helps reduce hair fall and breakage", "Deep nourishment with 9+ herbal extracts", "Smooth, soft, frizz-free finish"], "ingredients": "See each product in the kit \u2014 hair oil, shampoo, conditioner milk and multivitamin ingredient lists are given on their own detail views.", "use": "Oil: massage into scalp 3\u20135 minutes, leave 1\u20132 hours or overnight. Shampoo: wash as usual. Conditioner Milk: apply mid-length to ends after shampoo. Multivitamin: half teaspoon soaked in a glass of water overnight, drink on an empty stomach in the morning; use consistently 4\u20138 weeks.", "tags": ["hair care kit", "complete hair treatment", "herbal hair kit pakistan", "hair fall", "nine plus", "9 plus"], "faqs": [["Is it for all hair types?", "The box states it is suitable for all hair types."], ["How do I order?", "Tap Order on WhatsApp \u2014 your product name and price are prefilled. Delivery charges are confirmed on WhatsApp."]], "wa": "https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Nine%20Plus%20Complete%20Hair%20Care%20Kit%20%E2%80%94%20Rs.5%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges."}, "hair-oil": {"name": "Nine Plus Hair Oil \u2014 200ml", "cat": "Hair Care", "price": 2500, "compare": 3150, "img": "/images/hair-oil.jpg", "desc": "A rich herbal hair oil made with 9+ herbal extracts to nourish the scalp, strengthen roots and support healthy-looking hair growth, with a calming lavender touch for relaxation.", "benefits": ["Helps reduce hair fall and breakage", "Strengthens roots and supports growth", "Soothes the scalp", "Deep nourishment with 9+ herbal extracts", "Supports peaceful sleep and relaxation"], "ingredients": "Almond, walnut, onion seed, pumpkin seed, castor, coconut, mustard, lavender and khaskhash oils; amla, shikakai, reetha, rosemary, amberbel, barge henna, methi dana, kalonji, neem, hibiscus and jatamansi root extracts (label).", "use": "Massage into scalp for 3\u20135 minutes. Leave 1\u20132 hours or overnight, then wash. The label suggests daily use.", "tags": ["herbal hair oil", "hair fall oil", "amla oil", "rosemary oil", "nine plus"], "faqs": [["Leave overnight or wash the same day?", "Either \u2014 keep it on for at least 1\u20132 hours, as the label suggests."]], "wa": "https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Nine%20Plus%20Hair%20Oil%20%E2%80%94%20200ml%20%E2%80%94%20Rs.2%2C500.%20Please%20confirm%20availability%20and%20delivery%20charges."}, "shampoo": {"name": "Nine Plus Hair Shampoo \u2014 200ml", "cat": "Hair Care", "price": 1250, "compare": 1550, "img": "/images/shampoo.jpg", "desc": "A gentle herbal shampoo enriched with hibiscus, rosemary and rose for clean, strong and naturally shiny hair.", "benefits": ["Supports strength and density", "Supports healthy-looking growth", "Anti-dandruff care", "Deep cleansing with nourishment"], "ingredients": "Key ingredients on the label: hibiscus, rosemary and rose. Ask on WhatsApp for the full ingredient list.", "use": "Apply to wet hair, massage into the scalp and rinse. Repeat if needed. Follow with 9 Plus Hair Conditioner Milk.", "tags": ["herbal shampoo", "anti dandruff shampoo", "hibiscus shampoo", "nine plus"], "faqs": [["What pairs well with it?", "9 Plus Hair Conditioner Milk after washing, and 9 Plus Hair Oil before washing."]], "wa": "https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Nine%20Plus%20Hair%20Shampoo%20%E2%80%94%20200ml%20%E2%80%94%20Rs.1%2C250.%20Please%20confirm%20availability%20and%20delivery%20charges."}, "conditioner": {"name": "Nine Plus Hair Conditioner Milk \u2014 100ml", "cat": "Hair Care", "price": 1250, "compare": 1550, "img": "/images/conditioner.jpg", "desc": "A light conditioner milk with aloe vera and vitamin E that deeply moisturises and repairs, leaving hair smooth, soft and frizz-free with natural shine.", "benefits": ["Deep moisture and repair", "Smooth, soft, frizz-free hair", "Strength and natural shine", "Suitable for dry, damaged and curly hair"], "ingredients": "Aloe vera extract, vitamin E, shea butter, mango butter, coconut oil, vitamin B5, vegetable glycerin, preservative (label).", "use": "After shampoo, apply from mid-length to ends. The label suggests daily use. Ask on WhatsApp whether to rinse or leave in for your hair type.", "tags": ["hair conditioner", "conditioner milk", "aloe vera conditioner", "frizz free"], "faqs": [["Is it suitable for curly hair?", "Yes \u2014 the label says it is suitable for dry, damaged and curly hair."]], "wa": "https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Nine%20Plus%20Hair%20Conditioner%20Milk%20%E2%80%94%20100ml%20%E2%80%94%20Rs.1%2C250.%20Please%20confirm%20availability%20and%20delivery%20charges."}, "multivitamin": {"name": "Nine Plus Multivitamin \u2014 100gm Powder", "cat": "Hair Care", "price": 1250, "compare": 1550, "img": "/images/multivitamin.jpg", "desc": "A herbal hair-nutrition powder that supports hair from within, with naturally occurring biotin and zinc, plus vitamins A, E and magnesium. Label registration: NCT Reg No QH-34969-A, PHC Reg No R-40274.", "benefits": ["Supports new hair growth", "Strengthens hair from within", "Helps reduce hair fall and improve thickness"], "ingredients": "Fenugreek, amla, pumpkin seeds, almond, kalonji and black sesame seeds (label).", "use": "Half teaspoon soaked in one glass of water overnight; drink on an empty stomach next morning. Use consistently 4\u20138 weeks for visible improvement. Do not exceed the recommended dose. Store cool and dry.", "tags": ["hair multivitamin", "biotin", "herbal supplement", "hair growth powder"], "faqs": [["Is it a capsule or a powder?", "It is a powder, 100gm."], ["When will I see results?", "The label says to use it consistently for 4\u20138 weeks; results vary from person to person."]], "wa": "https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Nine%20Plus%20Multivitamin%20%E2%80%94%20100gm%20Powder%20%E2%80%94%20Rs.1%2C250.%20Please%20confirm%20availability%20and%20delivery%20charges."}, "deal-buy2": {"name": "Complete Hair Kit Special Deal \u2014 Buy 2 Get 1 Free", "cat": "Hair Care", "price": 10000, "compare": 23400, "img": "/images/post-hair-kit.jpg", "desc": "Three complete Nine Plus hair care kits for the price of two \u2014 the family and long-routine bundle. Each kit contains hair oil, shampoo, conditioner milk and multivitamin.", "benefits": ["3 complete kits, pay for 2", "Full routine for the whole family", "Best value per kit"], "ingredients": "Each kit: 9 Plus Hair Oil 200ml, Hair Shampoo 200ml, Hair Conditioner Milk 100ml, Multivitamin 100gm.", "use": "Follow the routine on each product label \u2014 oil, shampoo, conditioner milk and the morning multivitamin drink.", "tags": ["hair kit deal", "buy 2 get 1 free", "bundle offer"], "faqs": [["Is it the same kit three times?", "Yes \u2014 three complete Nine Plus kits. Confirm on WhatsApp when ordering."]], "wa": "https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Complete%20Hair%20Kit%20Special%20Deal%20%E2%80%94%20Buy%202%20Get%201%20Free%20%E2%80%94%20Rs.10%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges."}, "deal-jumbo": {"name": "Complete Hair Kit Jumbo Deal", "cat": "Hair Care", "price": 30000, "compare": 46800, "img": "/images/hair-kit.jpg", "desc": "The biggest Nine Plus bundle for families and resellers. Please confirm the exact number of kits in this deal on WhatsApp before ordering.", "benefits": ["Biggest bundle, lowest cost per kit", "Ideal for families and resellers"], "ingredients": "Each kit: 9 Plus Hair Oil 200ml, Hair Shampoo 200ml, Hair Conditioner Milk 100ml, Multivitamin 100gm.", "use": "Follow the routine on each product label. Confirm the exact kit quantity on WhatsApp before ordering.", "tags": ["jumbo deal", "hair kit bundle", "wholesale hair kit"], "faqs": [["How many kits are included?", "Please confirm the exact quantity on WhatsApp \u2014 we will confirm before you pay anything."]], "wa": "https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Complete%20Hair%20Kit%20Jumbo%20Deal%20%E2%80%94%20Rs.30%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges."}, "deal-oil": {"name": "Hair Oil Deal \u2014 Buy 3 Get 1 Shampoo Free", "cat": "Hair Care", "price": 7650, "compare": 9450, "img": "/images/poster-oil-deal.jpg", "desc": "Stock up on 9 Plus Hair Oil and get a 9 Plus Hair Shampoo free \u2014 the perfect oil-and-wash pair.", "benefits": ["3 \u00d7 9 Plus Hair Oil 200ml", "1 \u00d7 9 Plus Hair Shampoo free"], "ingredients": "See the Hair Oil and Shampoo ingredient lists on their detail views.", "use": "Oil: massage into scalp 3\u20135 minutes, leave 1\u20132 hours or overnight. Shampoo: wash as usual.", "tags": ["hair oil deal", "bundle offer", "nine plus deal"], "faqs": [["How do I order this deal?", "Tap Order on WhatsApp and we will confirm availability and delivery charges."]], "wa": "https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Hair%20Oil%20Deal%20%E2%80%94%20Buy%203%20Get%201%20Shampoo%20Free%20%E2%80%94%20Rs.7%2C650.%20Please%20confirm%20availability%20and%20delivery%20charges."}, "deal-shampoo": {"name": "Shampoo Deal \u2014 Buy 6 Get 1 Free", "cat": "Hair Care", "price": 6000, "compare": 7500, "img": "/images/poster-shampoo-deal.jpg", "desc": "Seven bottles of 9 Plus Hair Shampoo for the price of six \u2014 months of gentle herbal cleansing for the whole family.", "benefits": ["7 \u00d7 9 Plus Hair Shampoo 200ml", "Pay for 6, get 1 free"], "ingredients": "Key ingredients on the label: hibiscus, rosemary and rose.", "use": "Apply to wet hair, massage into the scalp and rinse. Follow with Conditioner Milk for best results.", "tags": ["shampoo deal", "buy 6 get 1 free", "bundle offer"], "faqs": [["Can I mix products in this deal?", "Ask on WhatsApp \u2014 we will confirm what is possible before ordering."]], "wa": "https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Shampoo%20Deal%20%E2%80%94%20Buy%206%20Get%201%20Free%20%E2%80%94%20Rs.6%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges."}, "clean-stomach": {"name": "Clean Stomach Natural Tablets", "cat": "Digestion", "price": 1500, "compare": 2500, "img": "/images/clean-stomach.jpg", "desc": "Herbal tablets for everyday stomach comfort and digestion support. For full label details, ingredients and dosage, please ask on WhatsApp \u2014 we will share the exact information before you order.", "benefits": ["Everyday stomach comfort", "Digestion support"], "ingredients": "Please ask on WhatsApp for the exact ingredient list from the label.", "use": "Please ask on WhatsApp for the recommended dosage from the label.", "tags": ["stomach tablets", "digestion", "herbal tablets"], "faqs": [["How many tablets are in a pack?", "Please confirm the pack size and dosage on WhatsApp before ordering."]], "wa": "https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Clean%20Stomach%20Natural%20Tablets%20%E2%80%94%20Rs.1%2C500.%20Please%20confirm%20availability%20and%20delivery%20charges."}, "hazmax": {"name": "Hazmax Premium Digestive Powder \u2014 500g", "cat": "Digestion", "price": 3000, "compare": 3500, "img": "/images/hazmax.jpg", "desc": "A premium herbal digestive powder (500g) for daily digestion support after meals. For full label details and ingredients, please ask on WhatsApp.", "benefits": ["Daily digestion support", "Premium 500g pack"], "ingredients": "Please ask on WhatsApp for the exact ingredient list from the label.", "use": "Please ask on WhatsApp for how and when to take it, as directed on the label.", "tags": ["digestive powder", "hazmax", "digestion support"], "faqs": [["How do I take it?", "Ask on WhatsApp and we will share the label directions before you order."]], "wa": "https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Hazmax%20Premium%20Digestive%20Powder%20%E2%80%94%20500g%20%E2%80%94%20Rs.3%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges."}, "bio-flush": {"name": "Bio Flush Herbal Capsules \u2014 50 Capsules, 1000mg", "cat": "Urinary Health", "price": 5000, "compare": 6000, "img": "/images/bio-flush.jpg", "desc": "Herbal capsules formulated to support urinary health and everyday internal cleansing, in a pack of 50 capsules (1000mg).", "benefits": ["Supports urinary health", "Supports everyday internal cleansing", "50 capsules, 1000mg"], "ingredients": "Please ask on WhatsApp for the exact ingredient list from the label.", "use": "Please ask on WhatsApp for the recommended daily dosage from the label.", "tags": ["bio flush", "urinary health", "herbal capsules"], "faqs": [["How long does one pack last?", "The pack contains 50 capsules; daily dosage is confirmed on WhatsApp."]], "wa": "https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20Bio%20Flush%20Herbal%20Capsules%20%E2%80%94%2050%20Capsules%2C%201000mg%20%E2%80%94%20Rs.5%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges."}, "golden-power": {"name": "The Golden Power", "cat": "Men's Health", "price": 10000, "compare": 15000, "img": "/images/golden-power.jpg", "desc": "A premium herbal product for men's health from Hope Herbal Store. For complete details, ingredients and how to use, please take a free WhatsApp consultation first \u2014 we will guide you personally before you order.", "benefits": ["Premium men's health herbal product", "Free WhatsApp consultation before ordering"], "ingredients": "Please ask on WhatsApp \u2014 full details are shared personally during consultation.", "use": "Please ask on WhatsApp \u2014 usage is explained personally during consultation.", "tags": ["golden power", "mens health", "herbal"], "faqs": [["What is it and how is it used?", "Message us on WhatsApp for a free, private consultation and complete details."]], "wa": "https://wa.me/923337075999?text=Assalam%20o%20Alaikum%21%20I%20want%20to%20order%3A%20The%20Golden%20Power%20%E2%80%94%20Rs.10%2C000.%20Please%20confirm%20availability%20and%20delivery%20charges."}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#year').textContent=new Date().getFullYear();
+const menu=$('#mobileMenu');
+$('#burger').onclick=()=>menu.classList.add('open');
+$('#menuClose').onclick=()=>menu.classList.remove('open');
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('open'));
+function setFilter(f){$$('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===f));
+$$('#productGrid .card').forEach(c=>c.classList.toggle('hide',f!=='all'&&c.dataset.cat!==f));}
+$$('.filter').forEach(b=>b.onclick=()=>setFilter(b.dataset.filter));
+$$('[data-filter-link]').forEach(a=>a.addEventListener('click',()=>setFilter(a.dataset.filterLink)));
+const fmt=n=>'Rs.'+n.toLocaleString('en-PK');
+function openDetails(id){const p=PRODUCTS[id];if(!p)return;
+$('#mImg').src=p.img;$('#mImg').alt=p.name;$('#mCat').textContent=p.cat;$('#mName').textContent=p.name;
+$('#mCompare').textContent=fmt(p.compare);$('#mPrice').textContent=fmt(p.price);$('#mDesc').textContent=p.desc;
+$('#mBenefits').innerHTML=p.benefits.map(b=>'<li>'+b+'</li>').join('');
+$('#mIngredients').textContent=p.ingredients;$('#mUse').textContent=p.use;
+$('#mTags').innerHTML=p.tags.map(t=>'<span>'+t+'</span>').join('');
+$('#mFaqs').innerHTML=p.faqs.map(f=>'<p><b>'+f[0]+'</b><br>'+f[1]+'</p>').join('');
+$('#mOrder').href=p.wa;$('#modal').classList.add('open');document.body.style.overflow='hidden';}
+$$('[data-details]').forEach(b=>b.onclick=()=>openDetails(b.dataset.details));
+function closeModal(){$('#modal').classList.remove('open');document.body.style.overflow='';}
+$('#modalClose').onclick=closeModal;
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+const sel=$('#oProduct'),qty=$('#oQty');
+function total(){const t=parseInt(sel.value,10)*Math.max(1,parseInt(qty.value||'1',10));$('#oTotal').textContent=fmt(t);return t;}
+sel.onchange=total;qty.oninput=total;total();
+$('#orderForm').addEventListener('submit',e=>{e.preventDefault();
+const opt=sel.options[sel.selectedIndex];
+const msg=['Assalam o Alaikum! I want to place an order.','Name: '+$('#oName').value,'City: '+$('#oCity').value,'Address: '+$('#oAddress').value,'Product: '+opt.dataset.name,'Quantity: '+qty.value,'Total: '+fmt(total()),'Please confirm delivery charges and payment method.'].join('\n');
+window.open('https://wa.me/923337075999?text='+encodeURIComponent(msg),'_blank');});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
