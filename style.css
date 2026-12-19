@@ -424,3 +424,13 @@ footer h4{margin-top:0}
 footer .disclaimer,footer .copy{max-width:1240px;margin-left:auto;margin-right:auto;padding-left:22px;padding-right:22px}
 footer .copy{border-top:1px solid rgba(232,207,138,.18);margin-top:10px;padding-top:20px;padding-bottom:24px}
 @media(max-width:860px){footer .foot-grid{gap:16px}footer .foot-grid>div{padding:20px 18px}}
+
+/* Transparent glass footer + 3D name 2026-12-20 */
+footer{background:linear-gradient(160deg,rgba(255,252,240,.72),rgba(240,248,242,.55) 55%,rgba(235,246,250,.65))!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#1c2419!important;border-top:1px solid rgba(201,162,39,.35)}
+footer p,footer a{color:#33402e!important}
+footer h4{color:#8a6a0d!important}
+footer a:hover{color:#a97e12!important}
+footer .disclaimer{color:#5c6656!important;border-top:1px solid rgba(201,162,39,.3)}
+footer .copy{color:#4a5546!important}
+.foot-3d{font-size:44px;font-weight:900;letter-spacing:.06em;line-height:1;color:#c9a227;text-shadow:1px 1px 0 #a97e12,2px 2px 0 #96700f,3px 3px 0 #7d5d0c,4px 4px 0 #644a09,5px 6px 14px rgba(0,0,0,.35);margin-bottom:16px}
+.foot-3d span{display:block;font-size:21px;letter-spacing:.42em;color:#2e5b3a;text-shadow:1px 1px 0 #bfe8d2,2px 2px 0 #9fd3b4,3px 4px 10px rgba(0,0,0,.25);margin-top:6px}
